@@ -22,7 +22,7 @@ function home(){page(0);v.innerHTML=`<div class=hero><small>WINX CLUB  ✦  SERI
 <div class=panel><div class=row><b>Daily gift</b>${s.day===day()?'Claimed today ✓':'<button onclick="claim()">Collect 5 ✦</button>'}</div><p>Match pairs to earn packs. Each duplicate automatically turns into 1 star.</p></div>`}
 function claim(){if(s.day!==day()){s.day=day();s.stars+=5;home()}}
 let pulls=[],idx=0
-function pack(){if(s.stars<5)return;s.stars-=5;s.packs++;pulls=[];idx=0
+function drawPack(){if(s.stars<5)return;s.stars-=5;s.packs++;pulls=[];idx=0
 let pool=cards.slice(),weights={SE:1,DSR:7,BP:1,CR:2,ZR:3,AR:4,UR:5,TR:6,HR:7,SSR:8,FR:9,SR:10,QR:11,R:12}
 for(let i=0;i<5;i++){let a=pool.filter(c=>!s.owned[c.id]),c=pick((!i&&a.length?a:pool).flatMap(c=>Array(weights[c.r]??1).fill(c)));pool=pool.filter(x=>x!==c);let fresh=!s.owned[c.id];if(!fresh)s.stars++;s.owned[c.id]=1;pulls.push({c,fresh})}
 home();reveal()}
@@ -42,4 +42,96 @@ if(deck[i]===deck[j]){pairs++;for(let x of [b,buttons[j]]){x.disabled=true;x.cla
 $('status').textContent=pairs+' / 6 pairs · '+moves+' moves'
 if(pairs===6&&r===round){s.stars+=5;save();v.innerHTML='<h2>All six pairs in '+moves+' moves!</h2><p>You earned 5 stars.</p><button class=cta onclick="pack()">Open a pack · 5 ✦</button><p><button onclick="match()">Play again</button></p>'}})}
 home()
-</script></html>
+</script><style>
+#wrap{overflow:hidden;padding:14px 18px;background:radial-gradient(ellipse,#8c458d,#30194e 65%,#190e32)}
+#wrap button{font-size:14px;padding:10px 14px}
+#pouch{--cut:0%;display:block;position:relative;width:min(68vw,240px,39dvh);aspect-ratio: .68;margin:24px auto 16px;border:0;padding:0!important;touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 12px 12px #10052699);background:none}
+#pouch:active{transform:none}
+#pouch i,#pouch b,#pouch em{position:absolute;display:grid;place-items:center;inset:0}
+#pouch i{inset:10% 6% 5%;border:3px solid #ffe4ae;border-radius:12px;background:repeating-radial-gradient(circle,#46206e 0 8px,#562d83 9px 10px);font:italic bold 26px Georgia;box-shadow:0 -3px white,0 -6px #ceb4e9}
+#pouch b{background:linear-gradient(90deg,#27133590,#fff6 3%,transparent 8% 89%,#fff5 96%,#2e1234aa),linear-gradient(#7b358b 0%,#9f427a 15%,transparent 25% 62%,#310f49 84%),url(cards/BP-002.webp) center min(11vw,39px,6.3dvh) / 100% auto no-repeat,#502455;clip-path:polygon(0 15%,12% 14%,24% 15%,35% 14%,51% 15%,69% 14%,86% 15%,100% 14%,100% 100%,0 100%);overflow:hidden}
+#pouch b:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#81faff33,#fff7,#ffafdc44,transparent 65%);animation:shine 2.6s infinite}
+#pouch strong{position:absolute;background:none;bottom:10%;font:italic bold 2em Georgia;text-shadow:0 2px 4px #25052a}
+#pouch small{position:absolute;bottom:6%;font-size:9px;letter-spacing:1.5px}
+#pouch em{bottom:85%;background:linear-gradient(120deg,#a85e99,#ffdaab,#ff99ce,#fff3ca,#a260a8);color:#441239;letter-spacing:2px;font:bold 11px system-ui;padding-top:6%;clip-path:inset(0 0 0 var(--cut));pointer-events:none}
+#pouch b:before,#pouch em:before{content:"";position:absolute;inset:auto 0 0;height:5%;background:repeating-linear-gradient(90deg,#39144888 0 1px,#fff7 2px 3px,transparent 4px 5px),#b378ad}
+#pouch em:before{top:0;height:33%}
+#pouch.open em{animation:strip .42s forwards}
+#pouch.open b{animation:drop .62s .18s forwards}
+#pouch.open i{animation:lift .6s .21s forwards}
+@keyframes strip{to{transform:translate(105%,-85%) rotate(21deg);opacity:0}}
+@keyframes drop{to{transform:translateY(110%) rotate(-9deg);opacity:0}}
+@keyframes lift{to{transform:translateY(-6%) scale(1.08);box-shadow:0 0 40px #ffda92}}
+#wrap p{margin:8px 0;font-size:14px}
+</style>
+<dialog id="wrap" aria-label="Unwrap a booster pack">
+<div class=row><button id=cancelPack>Back</button><button id=audioToggle></button></div>
+<button id=pouch aria-label="Tear open for five stars"><i>✦ Starbinder</i><b><strong>Magic Edition</strong><small>WINX CLUB · 5 CARDS</small></b><em>TEAR HERE　→</em></button>
+<p>Swipe right or tap the pack to open</p>
+<button id=skipPack>Skip animation · 5 ✦</button>
+</dialog>
+<script>
+const wrap=$('wrap'),pouch=$('pouch'),soundButton=$('audioToggle')
+let ctx,busy=false,drag=null
+function audioReady(){
+ if(s.muted)return
+ try{
+  ctx??=new (window.AudioContext||window.webkitAudioContext)()
+  if(ctx.state==='suspended')ctx.resume().catch(()=>{})
+ }catch{}
+}
+// Short, irregular bands of noise imitate foil crackling under tension.
+function rustle(duration,frequency,level){
+ if(!ctx||s.muted)return
+ const data=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*duration),ctx.sampleRate)
+ const samples=data.getChannelData(0)
+ let amplitude=0
+ for(let j=0;j<samples.length;j++){
+  if(j%211===0)amplitude=Math.random()**3
+  samples[j]=(Math.random()*2-1)*(.12+amplitude)*Math.sin(Math.PI*j/samples.length)*level
+ }
+ const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter()
+ src.buffer=data;filter.type='bandpass';filter.frequency.value=frequency;filter.Q.value=.65
+ src.connect(filter).connect(ctx.destination);src.start()
+}
+function labelAudio(){soundButton.textContent=s.muted?'Sound off':'Sound on';soundButton.setAttribute('aria-pressed',String(!s.muted))}
+soundButton.onclick=()=>{s.muted=!s.muted;save();labelAudio();audioReady();rustle(.12,3200,.3)}
+function pack(){
+ if(s.stars<5||busy||wrap.open)return
+ audioReady();labelAudio();drag=null;pouch.className='';pouch.style.removeProperty('--cut')
+ wrap.showModal();pouch.focus();rustle(.2,3600,.24)
+}
+$('cancelPack').onclick=()=>{if(!busy)wrap.close()}
+wrap.oncancel=e=>{if(busy)e.preventDefault()}
+$('skipPack').onclick=()=>tear(true)
+function tear(skip){
+ if(busy||!wrap.open)return
+ busy=true;drag=null
+ const finish=()=>{wrap.close();busy=false;drawPack()}
+ if(skip)return finish()
+ audioReady()
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){rustle(.18,4200,.39);return finish()}
+ pouch.className='open'
+ setTimeout(finish,850)
+ rustle(.34,4600,.52)
+ setTimeout(()=>rustle(.39,2100,.33),190)
+ setTimeout(()=>rustle(.16,1300,.22),570)
+}
+pouch.onpointerdown=e=>{
+ if(busy||!e.isPrimary||e.button!==0)return
+ audioReady();pouch.setPointerCapture(e.pointerId)
+ drag={id:e.pointerId,x:e.clientX,step:0}
+}
+pouch.onpointermove=e=>{
+ if(drag?.id!==e.pointerId)return
+ const amount=Math.max(0,(e.clientX-drag.x)/pouch.clientWidth)
+ pouch.style.setProperty('--cut',amount*100+'%')
+ if(amount>drag.step+.08){drag.step=amount;rustle(.09,3600,.32)}
+ if(amount>=.55)tear(false)
+}
+pouch.onpointercancel=()=>{drag=null;pouch.style.removeProperty('--cut')}
+pouch.onpointerup=e=>{if(drag?.id===e.pointerId)tear(false)}
+pouch.onclick=()=>tear(false)
+</script>
+</html>
+
