@@ -97,10 +97,10 @@ function home(){
 }
 function claim(){if(s.day!==day()){s.day=day();s.stars+=5;home()}}
 let pulls=[],idx=0
-function drawPack(){if(s.stars<5)return;s.stars-=5;s.packs++;pulls=[];idx=0
+function drawPack(onDraw=reveal){if(s.stars<5)return;s.stars-=5;s.packs++;pulls=[];idx=0
 let pool=selection(s.edition),weights={UGR:2,Winx:7,Magix:7,Power:7,Promo:7,SE:1,DSR:7,BP:1,CR:2,ZR:3,AR:4,UR:5,TR:6,HR:7,SSR:8,FR:9,SR:10,QR:11,R:12}
 for(let i=0;i<5;i++){let a=pool.filter(c=>!s.owned[c.id]),c=pick((!i&&a.length?a:pool).flatMap(c=>Array(weights[c.r]??1).fill(c)));pool=pool.filter(x=>x!==c);let fresh=!s.owned[c.id];if(!fresh)s.stars++;s.owned[c.id]=1;pulls.push({c,fresh})}
-home();reveal()}
+home();onDraw()}
 function reveal(){let {c,fresh}=pulls[idx];d.innerHTML=`<small>CARD ${idx+1} / 5　·　${fresh?'NEW ✦':'DUPLICATE +1 ✦'}</small><div class="foil ${c.wide?'landscape':''}" onclick="nextCard()">${art(c,true)}</div><p>${c.name}　·　${labelOf(c)}</p><button class=cta onclick="nextCard()">${idx===4?'See pack':'Next card →'}</button>`;if(!d.open)d.showModal()}
 function nextCard(){if(++idx<5)return reveal();d.close();v.innerHTML='<h2>'+ (count()===cards.length?'Collection complete!':pulls.filter(x=>x.fresh).length+' new cards')+'</h2><div class=grid>'+pulls.map(({c,fresh})=>tile(c,fresh?'New':' +1 ✦')).join('')+'</div><button class=cta onclick="home()">Back to packs</button>'}
 function tile(c,label){return '<button onclick="detail(\''+c.id+'\')">'+art(c)+label+'</button>'}
@@ -151,95 +151,292 @@ $('status').textContent=pairs+' / 6 pairs · '+moves+' moves'
 if(pairs===6&&r===round){s.stars+=5;save();v.innerHTML='<h2>All six pairs in '+moves+' moves!</h2><p>You earned 5 stars.</p><button class=cta onclick="pack()">Open a pack · 5 ✦</button><p><button onclick="match()">Play again</button></p>'}})}
 home()
 </script><style>
-#wrap{overflow:hidden;padding:14px 18px;background:radial-gradient(ellipse,#8c458d,#30194e 65%,#190e32)}
+#wrap{width:min(96vw,464px);max-height:96dvh;padding:12px 14px 16px;background:radial-gradient(ellipse at center,#623071,#29163e 68%,#1c1034);overflow-x:hidden}
 #wrap button{font-size:14px;padding:10px 14px}
-#pouch{--cut:0%;display:block;position:relative;width:min(68vw,240px,39dvh);aspect-ratio: .68;margin:24px auto 16px;border:0;padding:0!important;touch-action:none;user-select:none;-webkit-user-select:none;filter:drop-shadow(0 12px 12px #10052699);background:none}
+#pouch{display:block;width:min(100%,calc((96dvh - 172px)*.74));min-width:min(100%,140px);margin:auto;border:none;padding:0!important;background:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #pouch:active{transform:none}
-#pouch i,#pouch b,#pouch em{position:absolute;display:grid;place-items:center;inset:0}
-#pouch i{inset:10% 6% 5%;border:3px solid #ffe4ae;border-radius:12px;background:repeating-radial-gradient(circle,#46206e 0 8px,#562d83 9px 10px);font:italic bold 26px Georgia;box-shadow:0 -3px white,0 -6px #ceb4e9}
-#pouch b{background:linear-gradient(90deg,#27133590,#fff6 3%,transparent 8% 89%,#fff5 96%,#2e1234aa),linear-gradient(#7b358b 0%,#9f427a 15%,transparent 25% 62%,#310f49 84%),var(--cover) center min(11vw,39px,6.3dvh) / 100% auto no-repeat,#502455;clip-path:polygon(0 15%,12% 14%,24% 15%,35% 14%,51% 15%,69% 14%,86% 15%,100% 14%,100% 100%,0 100%);overflow:hidden}
-#pouch b:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#81faff33,#fff7,#ffafdc44,transparent 65%);animation:shine 2.6s infinite}
-#pouch strong{position:absolute;background:none;bottom:10%;font:italic bold 1.55em Georgia;text-shadow:0 2px 4px #25052a}
-#pouch small{position:absolute;bottom:6%;font-size:9px;letter-spacing:1.5px}
-#pouch em{bottom:85%;background:linear-gradient(120deg,#a85e99,#ffdaab,#ff99ce,#fff3ca,#a260a8);color:#441239;letter-spacing:2px;font:bold 11px system-ui;padding-top:6%;clip-path:inset(0 0 0 var(--cut));pointer-events:none}
-#pouch b:before,#pouch em:before{content:"";position:absolute;inset:auto 0 0;height:5%;background:repeating-linear-gradient(90deg,#39144888 0 1px,#fff7 2px 3px,transparent 4px 5px),#b378ad}
-#pouch em:before{top:0;height:33%}
-#pouch.open em{animation:strip .42s forwards}
-#pouch.open b{animation:drop .62s .18s forwards}
-#pouch.open i{animation:lift .6s .21s forwards}
-@keyframes strip{to{transform:translate(105%,-85%) rotate(21deg);opacity:0}}
-@keyframes drop{to{transform:translateY(110%) rotate(-9deg);opacity:0}}
-@keyframes lift{to{transform:translateY(-6%) scale(1.08);box-shadow:0 0 40px #ffda92}}
-#wrap p{margin:8px 0;font-size:14px}
+#pouch canvas{display:block;width:100%;height:auto;pointer-events:none}
+#wrap p{font-size:15px;margin:0 0 12px;color:#ffebcf}
+#wrap button:disabled{opacity:.45}
+#wrap button:focus-visible{outline:2px solid #ffd99f;outline-offset:2px}
 </style>
 <dialog id="wrap" aria-label="Unwrap a booster pack">
 <div class=row><button id=cancelPack>Back</button><button id=audioToggle></button></div>
-<button id=pouch aria-label="Tear open for five stars"><i>✦ Starbinder</i><b><strong>Magic Edition</strong><small>WINX CLUB · 5 CARDS</small></b><em>TEAR HERE　→</em></button>
-<p>Swipe right or tap the pack to open</p>
+<button id=pouch aria-label="Tear open for five stars" aria-describedby="openHint"><canvas id=packet width=800 height=1080></canvas></button>
+<p id=openHint aria-live=polite>Swipe right along the seal or tap to open</p>
 <button id=skipPack>Skip animation · 5 ✦</button>
 </dialog>
 <script>
+// Draw in one coordinate system so the rip follows a fingertip at any size.
+function packScene(canvas,cover,title){
+ const g=canvas.getContext('2d'),W=240,H=364,cut=57
+ const clamp=t=>Math.min(1,Math.max(0,t))
+ function smooth(t){t=clamp(t);return t*t*(3-2*t)}
+ function layer(w,h,draw){
+  const c=document.createElement('canvas');c.width=w*2;c.height=h*2
+  const p=c.getContext('2d');p.scale(2,2);draw(p);return c
+ }
+ function gradient(p,x,y,colors){
+  const fill=p.createLinearGradient(0,0,x,y)
+  colors.forEach((c,i)=>fill.addColorStop(i/(colors.length-1),c))
+  return fill
+ }
+ function star(p,x,y,r){
+  p.beginPath()
+  for(let i=0;i<8;i++){
+   const a=i*Math.PI/4,d=i%2?r*.26:r
+   p.lineTo(x+d*Math.cos(a),y+d*Math.sin(a))
+  }
+  p.closePath();p.fill()
+ }
+ function crimp(p,y,h){
+  p.fillStyle=gradient(p,W,0,['#9c437c','#ffe1b0','#e780a9','#fff4d9','#f29cc4','#a14789'])
+  p.fillRect(0,y,W,h)
+  for(let i=0;i<W;i+=4){
+   p.fillStyle='#57114377';p.fillRect(i,y,1.6,h)
+   p.fillStyle='#fff8';p.fillRect(i+1.6,y,.9,h)
+  }
+  p.fillStyle='#fff9';p.fillRect(0,y,240,1)
+  p.fillStyle='#46123899';p.fillRect(0,y+h-2,240,2)
+ }
+ const sheen=['#18072ca6','#fff9','#fff1','#57103722','#fff4','#fff0','#fff1','#fff8','#24062caa']
+ const seal=layer(W,cut+6,p=>{
+  p.fillStyle=gradient(p,W,24,['#b95993','#ffdfbe','#ff93ae','#ffebca','#c87cae'])
+  p.fillRect(0,0,W,cut+6);crimp(p,0,19)
+  p.fillStyle='#521344';p.textAlign='center';p.font='bold 13px sans-serif'
+  p.fillText('T E A R   H E R E',115,42)
+  for(const x of [21,30,201,210]){
+   p.beginPath();p.moveTo(x,30);p.lineTo(x+7,36);p.lineTo(x,42)
+   p.lineWidth=2;p.strokeStyle='#651549';p.stroke()
+  }
+  p.setLineDash([5,4]);p.beginPath();p.moveTo(0,53);p.lineTo(W,53);p.lineWidth=1;p.stroke()
+ })
+ const body=layer(W,H,p=>{
+  p.fillStyle='#712663';p.fillRect(0,0,W,H)
+  if(cover?.naturalWidth){
+   const [x,y,w,h]=cover.box||[0,0,cover.naturalWidth,cover.naturalHeight]
+   p.drawImage(cover,x,y+(h-w*1.17)/2,w,w*1.17,0,54,W,W*1.17)
+  }
+  p.fillStyle=gradient(p,0,H,['#350935','#5e19568a','#0000','#0000','#28052ec9','#290a36'])
+  p.fillRect(0,0,W,H)
+  p.textAlign='center';p.shadowColor='#260523';p.shadowBlur=7
+  p.fillStyle='#fff3c4';p.font='italic bold 32px Georgia,serif';p.fillText('Starbinder',120,96)
+  p.font='italic bold 26px Georgia,serif';p.fillStyle='white';p.fillText(title,120,296,214)
+  p.font='bold 11px sans-serif';p.fillStyle='#ffdfab';p.fillText('W I N X   C L U B    ·    5   C A R D S',120,319,202)
+  p.shadowBlur=0
+  p.fillStyle=gradient(p,W,0,sheen);p.fillRect(0,0,W,H)
+  for(let i=0;i<12;i++){
+   const x=(i*79)%240,y=i%2?335:54
+   p.fillStyle=i%3?'#fff2':'#22083540'
+   p.beginPath();p.moveTo(x-8,y);p.lineTo(x+9,y);p.lineTo(x+(i%4-2)*8,y+(i%2?-1:1)*(24+i*3));p.fill()
+  }
+  crimp(p,337,27)
+ })
+ const back=layer(208,292,p=>{
+  p.beginPath();p.roundRect(1,1,206,290,12);p.clip()
+  p.fillStyle=gradient(p,190,275,['#412564','#832e86','#311850','#552a7e']);p.fillRect(0,0,208,292)
+  p.strokeStyle=gradient(p,208,200,['#fff8db','#d58cba','#ffe8ac','#f4b6ea'])
+  for(const inset of [2,8,12]){
+   p.lineWidth=inset===2?4:1;p.beginPath();p.roundRect(inset,inset,208-2*inset,292-2*inset,10);p.stroke()
+  }
+  p.fillStyle='#ffdeae'
+  for(const x of [26,182])for(const y of [26,266])star(p,x,y,8)
+  p.save();p.translate(104,132)
+  for(let i=0;i<6;i++){
+   p.rotate(Math.PI/6);p.beginPath();p.ellipse(0,0,78,44,0,0,Math.PI*2);p.stroke()
+  }
+  star(p,0,0,44);p.fillStyle='#fff';star(p,0,0,25);p.restore()
+  p.textAlign='center';p.font='italic bold 22px Georgia,serif';p.fillStyle='#fff2d5';p.fillText('Starbinder',104,242)
+ })
+ const edge=x=>cut+1.8*Math.sin(x*.48)+1.1*Math.sin(x*1.24)+.85*Math.sin(x*.19)
+ function wrapper(drop,opening,split){
+  g.translate(200,273+drop*435);g.rotate(-.15*drop);g.translate(-120,-182)
+  const lip=x=>edge(x)+opening*(7+23*Math.sin(Math.PI*x/W))*smooth((split*W-x+10)/28)
+  g.beginPath();g.moveTo(0,edge(0))
+  for(let x=0;x<=W;x+=2)g.lineTo(x,lip(x))
+  g.lineTo(W,H);g.lineTo(0,H);g.closePath();g.clip()
+  g.drawImage(body,0,0,W,H)
+  if(opening>0){
+   g.beginPath()
+   for(let x=0;x<=W;x+=2)g.lineTo(x,lip(x))
+   for(let x=W;x>=0;x-=2)g.lineTo(x,lip(x)+opening*(4+9*Math.sin(Math.PI*x/W)))
+   g.fillStyle=gradient(g,W,0,['#90769f','#fffeff','#bfb4d7','#fff','#8d77a6','#fff0cf']);g.fill()
+  }
+ }
+ // The loose end bends upward while the unbroken seal stays fixed.
+ function strip(split,flight){
+  if(flight===1)return
+  const tip=W*split
+  g.save();g.translate(80+flight*370,91-flight*115)
+  g.translate(W,cut);g.rotate(flight*.6);g.translate(-W,-cut)
+  for(let x=0;x<W;x+=2){
+   const u=Math.max(0,(tip-x)/W),rise=80*u+18*Math.sin(u*Math.PI)
+   const y=edge(x),fold=1-.25*Math.sin(u*Math.PI)
+   const left=x+u*u*38,width=2.6-.63*u
+   g.drawImage(seal,2*x,0,4,y*2,left,y-rise-y*fold,width,y*fold+1)
+   if(u>0){
+    g.fillStyle='rgba(255,255,255,'+(.48*Math.sin(u*8)**6)+')'
+    g.fillRect(left,y-rise-y*fold,width,y*fold)
+    g.fillStyle='#fff5d7';g.fillRect(left,y-rise-1,width,2)
+   }
+  }
+  g.restore()
+ }
+ return function frame(split,t){
+  const fly=smooth(t/.37),open=smooth(split*1.5),drop=smooth((t-.18)/.85)
+  const lift=smooth((t-.05)/.72),fan=smooth((t-.48)/.53),flip=smooth((t-1.19)/.31)
+  g.setTransform(canvas.width/400,0,0,canvas.height/540,0,0);g.clearRect(0,0,400,540)
+  const glow=g.createRadialGradient(200,226,10,200,226,221)
+  glow.addColorStop(0,'rgba(255,199,124,'+(.25+.7*open)+')');glow.addColorStop(1,'#f2a9ff00')
+  g.fillStyle=glow;g.fillRect(0,0,400,540)
+  g.save();g.translate(200,273+drop*435);g.rotate(-.15*drop);g.translate(-120,-182)
+  g.fillStyle=gradient(g,W,0,['#ffedd1','#705682','#261637','#9989a6','#ffefd9'])
+  g.fillRect(1,cut,W-2,H-cut-3);g.fillStyle='#170d2b';g.fillRect(6,cut+6,W-12,H-cut-14)
+  g.restore()
+  // The sleeve hides the stack until its torn front drops below the cards.
+  for(const pos of [-2,2,-1,1,0]){
+   const spread=fan*(1-flip),side=Math.abs(pos)
+   g.save()
+   if(side)g.globalAlpha=1-flip
+   g.translate(200+pos*(2+24*spread),298-91*lift+52*fan+side*(3+13*spread))
+   g.rotate(pos*.132*spread)
+   if(!side)g.scale((1+.075*fan)*Math.cos(flip*Math.PI/2),1+.075*fan)
+   g.shadowColor='#0c032877';g.shadowBlur=15;g.shadowOffsetY=5
+   g.drawImage(back,-104,-146,208,292);g.restore()
+  }
+  g.save();wrapper(drop,open,split);g.restore()
+  strip(split,fly)
+  if(split>0&&split<1){g.fillStyle='#fff8cf';star(g,80+split*W,148,11)}
+  if(t>0&&t<1.4){
+   g.fillStyle='#fff2b8'
+   for(let i=0;i<18;i++){
+    const u=clamp((t-i%4*.072)/1.1)
+    star(g,200+Math.sin(i*7.8)*(63+130*u),161+15*(i%6)-180*u+215*u*u,Math.sin(Math.PI*u)*(3+i%6))
+   }
+  }
+ }
+}
 const wrap=$('wrap'),pouch=$('pouch'),soundButton=$('audioToggle')
-let ctx,busy=false,drag=null
+let ctx,playing,voice,busy=false,drag=null,paint,split=0,run=0
 function audioReady(){
  if(s.muted)return
  try{
   ctx??=new (window.AudioContext||window.webkitAudioContext)()
-  if(ctx.state==='suspended')ctx.resume().catch(()=>{})
+  if(ctx.state==='suspended'||ctx.state==='interrupted')ctx.resume().catch(()=>{})
  }catch{}
 }
-// Short, irregular bands of noise imitate foil crackling under tension.
-function rustle(duration,frequency,level){
- if(!ctx||s.muted)return
- const data=ctx.createBuffer(1,Math.ceil(ctx.sampleRate*duration),ctx.sampleRate)
- const samples=data.getChannelData(0)
- let amplitude=0
- for(let j=0;j<samples.length;j++){
-  if(j%211===0)amplitude=Math.random()**3
-  samples[j]=(Math.random()*2-1)*(.12+amplitude)*Math.sin(Math.PI*j/samples.length)*level
+// A continuous low-pass rustle, then a softly struck F major chord.
+function soundtrack(samples,rate,tearTime){
+ let air=0,velvet=0
+ const chord=[349.23,440,523.25]
+ for(let i=0;i<samples.length;i++){
+  const t=i/rate
+  let value=0
+  if(t<tearTime+.23){
+   air+=.29*(Math.random()*2-1-air)
+   velvet+=.24*(air-velvet)
+   const envelope=Math.sin(Math.PI*t/(tearTime+.23))**2
+   value=.085*velvet*envelope*(.8+.17*Math.sin(42*t)+.12*Math.sin(69*t))
+  }
+  for(let n=0;n<chord.length;n++){
+   const age=t-tearTime-.2-.19*n
+   if(age<=0)continue
+   const phase=2*Math.PI*chord[n]*age
+   const tone=Math.sin(phase)+.16*Math.sin(2*phase)*Math.exp(-4*age)
+   value+=tone*(.056-.006*n)*(1-Math.exp(-36*age))*Math.exp(-3.3*age)
+  }
+  samples[i]=value*Math.min(1,(samples.length-i-1)/(.12*rate))
  }
- const src=ctx.createBufferSource(),filter=ctx.createBiquadFilter()
- src.buffer=data;filter.type='bandpass';filter.frequency.value=frequency;filter.Q.value=.65
- src.connect(filter).connect(ctx.destination);src.start()
+}
+function quiet(){
+ if(!playing)return
+ const now=ctx.currentTime
+ voice.gain.setTargetAtTime(0,now,.012)
+ playing.stop(now+.08);playing=null
+}
+function playPack(tearTime){
+ audioReady()
+ if(!ctx||s.muted)return
+ try{
+  quiet()
+  const rate=24000,buf=ctx.createBuffer(1,Math.ceil((tearTime+2)*rate),rate)
+  soundtrack(buf.getChannelData(0),rate,tearTime)
+  const source=ctx.createBufferSource()
+  source.buffer=buf;voice=ctx.createGain()
+  source.connect(voice).connect(ctx.destination)
+  source.onended=()=>{if(playing===source)playing=null}
+  source.start();playing=source
+ }catch{} // Keep the pack usable if sound is unavailable.
 }
 function labelAudio(){soundButton.textContent=s.muted?'Sound off':'Sound on';soundButton.setAttribute('aria-pressed',String(!s.muted))}
-soundButton.onclick=()=>{s.muted=!s.muted;save();labelAudio();audioReady();rustle(.12,3200,.3)}
+soundButton.onclick=()=>{s.muted=!s.muted;save();labelAudio();if(s.muted)quiet();else audioReady()}
 function pack(){
  if(s.stars<5||busy||wrap.open)return
- audioReady();labelAudio();drag=null;pouch.className='';pouch.style.removeProperty('--cut')
- pouch.querySelector('strong').textContent=sets[s.edition].name
- pouch.style.setProperty('--cover','url("'+get(sets[s.edition].fan[2]).art+'")')
- wrap.showModal();pouch.focus();rustle(.2,3600,.24)
+ audioReady();labelAudio();drag=null;split=0
+ $('openHint').textContent='Swipe right along the seal or tap to open'
+ $('skipPack').textContent='Skip animation · 5 ✦'
+ $('cancelPack').disabled=false
+ const id=++run,set=sets[s.edition],cover=get(set.fan[2])
+ const image=new Image()
+ image.box=cover.box
+ function render(){
+  if(id!==run||busy)return
+  paint=packScene($('packet'),image,set.name)
+  paint(split,0)
+ }
+ image.onload=render
+ image.src=cover.thumb||cover.art
+ render()
+ wrap.showModal();pouch.focus()
 }
 $('cancelPack').onclick=()=>{if(!busy)wrap.close()}
 wrap.oncancel=e=>{if(busy)e.preventDefault()}
-$('skipPack').onclick=()=>tear(true)
+function finish(){
+ if(!busy)return
+ busy=false;run++;wrap.close();reveal()
+}
+$('skipPack').onclick=()=>{if(busy){quiet();finish()}else tear(true)}
 function tear(skip){
- if(busy||!wrap.open)return
+ if(busy||!wrap.open||s.stars<5)return
  busy=true;drag=null
- const finish=()=>{wrap.close();busy=false;drawPack()}
- if(skip)return finish()
- audioReady()
- if(matchMedia('(prefers-reduced-motion: reduce)').matches){rustle(.18,4200,.39);return finish()}
- pouch.className='open'
- setTimeout(finish,850)
- rustle(.34,4600,.52)
- setTimeout(()=>rustle(.39,2100,.33),190)
- setTimeout(()=>rustle(.16,1300,.22),570)
+ $('cancelPack').disabled=true
+ $('skipPack').textContent='Show cards now'
+ $('openHint').textContent='Opening your pack…'
+ const id=run,from=split,duration=.55*(1-from)
+ drawPack(()=>{
+  if(skip)return finish()
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){playPack(.04);return finish()}
+  // Load the first face behind the wrapper so it is ready for the flip.
+  const first=new Image();first.src=pulls[0].c.art
+  playPack(duration)
+  let start
+  function animate(now){
+   if(!busy||id!==run)return
+   start??=now
+   const t=(now-start)/1000
+   if(t>=duration+1.5)return finish()
+   const u=duration?Math.min(1,t/duration):1
+   paint(from+(1-from)*u*(2-u),Math.max(0,t-duration))
+   requestAnimationFrame(animate)
+  }
+  requestAnimationFrame(animate)
+ })
 }
 pouch.onpointerdown=e=>{
  if(busy||!e.isPrimary||e.button!==0)return
  audioReady();pouch.setPointerCapture(e.pointerId)
- drag={id:e.pointerId,x:e.clientX,step:0}
+ drag={id:e.pointerId,x:e.clientX}
 }
 pouch.onpointermove=e=>{
  if(drag?.id!==e.pointerId)return
- const amount=Math.max(0,(e.clientX-drag.x)/pouch.clientWidth)
- pouch.style.setProperty('--cut',amount*100+'%')
- if(amount>drag.step+.08){drag.step=amount;rustle(.09,3600,.32)}
- if(amount>=.55)tear(false)
+ split=Math.min(1,Math.max(0,e.clientX-drag.x)/(.6*pouch.clientWidth))
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)paint(split,0)
+ if(split>=.94)tear(false)
 }
-pouch.onpointercancel=()=>{drag=null;pouch.style.removeProperty('--cut')}
+pouch.onpointercancel=e=>{
+ if(drag?.id!==e.pointerId)return
+ drag=null;split=0;paint(0,0)
+}
 pouch.onpointerup=e=>{if(drag?.id===e.pointerId)tear(false)}
 pouch.onclick=()=>tear(false)
 </script>
