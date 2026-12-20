@@ -1,38 +1,146 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name=theme-color content="#23113e"><title>Winx Club • Starbinder</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 34%,#73377688,transparent 55%),radial-gradient(#ffddee65 1px,transparent 1.4px) 0 0/49px 67px,linear-gradient(155deg,#361958,#140f2f 80%) fixed;color:#fff6ff;font:15px system-ui;text-align:center;min-height:100vh}main{max-width:760px;margin:auto;padding:16px 16px 48px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font:bold italic 23px Georgia;margin:4px 0 18px}header span{font:700 14px system-ui;color:#ffe39b;background:#190f32;padding:9px 15px;border-radius:30px}button,select,input{color:inherit;background:#ffffff13;border:1px solid #ffffff24;border-radius:16px;font:600 15px system-ui;padding:12px;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.96)}button:hover{border-color:#ffc3e5}nav{background:#150f2e;border-radius:18px;padding:4px}nav button{flex:1;background:none;border:none;color:#d9c7ea}.on{background:#573573;color:white}small{font:700 11px system-ui;letter-spacing:2.5px;color:#ffdb9b}h1{font:italic bold clamp(38px,8vw,60px)/1 Georgia;margin:9px 0;letter-spacing:-2px}h2{font: bold 27px Georgia}p{color:#dfcfea;margin:10px auto 18px;line-height:1.5}.hero{padding-top:27px}.fan{height:clamp(235px,69vw,342px);position:relative;margin:0 auto;width:100%;display:grid;place-items:center;background:radial-gradient(ellipse,#ff9ed764,transparent 68%)}img{width:100%;display:block;border-radius:5%;aspect-ratio:612/860}.fan img{position:absolute;width:clamp(112px,36vw,177px);box-shadow:0 10px 26px #17062caa,0 0 0 2px #ffe4b8;transform:translate(-58%,6%) rotate(-15deg)}.fan img+img{transform:translate(58%,6%) rotate(15deg)}.fan img:last-child{transform:scale(1.12);box-shadow:0 12px 28px #200c42,0 0 0 2px #fff2cc,0 0 26px #ffafc9}.cta{background:linear-gradient(110deg,#ffb6db,#ffdeaa);color:#391138;padding:15px 28px;border:none;font-size:17px;box-shadow:0 4px 0 #be648b;width:min(100%,350px)}.panel{background:#ffffff0e;border:1px solid #ffffff20;border-radius:20px;padding:16px;margin-top:22px;text-align:left}progress{accent-color:#ff9bd8;width:100%;margin:9px 0;height:10px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;margin:16px auto}.grid button{padding:0;border:none;background:none;font-size:12px}.grid img,.back{margin-bottom:6px}.back{display:grid;place-items:center;aspect-ratio:612/860;background:repeating-linear-gradient(45deg,#ffffff08 0 1px,transparent 1px 10px),linear-gradient(135deg,#733b91,#39225f);border:2px solid #cf98cc;border-radius:6%;box-shadow:inset 0 0 0 5px #42255e;color:#ffdaac;font:italic bold 30px Georgia}.board{grid-template-columns:repeat(4,1fr);max-width:420px}.done{opacity:.3}.foil{position:relative;overflow:hidden;border-radius:5%;animation:flip .42s ease-out}.foil:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#98faff55,#fff9,#ffb1e477,transparent 70%);animation:shine 3s infinite;pointer-events:none}@keyframes shine{from{transform:translateX(-150%)}65%,to{transform:translateX(150%)}}@keyframes flip{from{transform:rotateY(90deg)}}dialog{background:#291842;color:white;border:1px solid #ffc7ec55;border-radius:23px;width:min(92%,390px);padding:20px}dialog::backdrop{background:#0c041bd9}dialog .foil{width:min(100%,42vh);margin:16px auto}select,input{min-width:0;background:#372250}input{width:50%}footer{font-size:12px;color:#c3b2d6;margin-top:24px}@media(min-width:600px){.grid:not(.board){grid-template-columns:repeat(5,1fr)}}@media(prefers-reduced-motion:reduce){*,:after{animation:none!important}}
-.card-flip-back{aspect-ratio:5/7;width:min(52vw,270px);margin:0 auto;display:grid;place-items:center;border:2px solid #e4bbfb;border-radius:12px;background:radial-gradient(circle at 50% 45%,#864cc6,#24133f 70%);box-shadow:inset 0 0 0 8px #391956,inset 0 0 0 10px #b37bd1;color:#fff3ff;letter-spacing:.2em;text-align:center}.card-flip-back strong{display:block;font-size:38px;line-height:1.5}.card-actions{margin:.65em 0}</style>
-<main><header>✦ Starbinder <span id=balance></span></header><nav><button onclick="home()">Packs</button><button onclick="binder()">Binder</button><button onclick="match()">Match</button></nav><section id=view></section><footer id=note>Unofficial Winx Club fan game · <a href="https://www.kayouofficial.com/en-US/series/series-8z5hped6" style="color:inherit">Front artwork: Kayou</a> · Saved in this browser</footer></main>
-<dialog id=pop></dialog><script src="cards.js?v=magic123"></script><script>
-const $=id=>document.getElementById(id),v=$('view'),d=$('pop'),pick=a=>a[Math.floor(Math.random()*a.length)],art=c=>'<img alt="'+c.name+' '+c.id+'" decoding="async" loading="lazy" referrerpolicy="no-referrer" data-card="'+c.id+'" onerror="recoverArt(this)" src="'+c.art+'">',get=id=>cards.find(c=>c.id===id)
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 34%,#73377688,transparent 55%),radial-gradient(#ffddee65 1px,transparent 1.4px) 0 0/49px 67px,linear-gradient(155deg,#361958,#140f2f 80%) fixed;color:#fff6ff;font:15px system-ui;text-align:center;min-height:100vh}main{max-width:760px;margin:auto;padding:16px 16px 48px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font:bold italic 23px Georgia;margin:4px 0 18px}header span{font:700 14px system-ui;color:#ffe39b;background:#190f32;padding:9px 15px;border-radius:30px}button,select,input{color:inherit;background:#ffffff13;border:1px solid #ffffff24;border-radius:16px;font:600 15px system-ui;padding:12px;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.96)}button:hover{border-color:#ffc3e5}nav{background:#150f2e;border-radius:18px;padding:4px}nav button{flex:1;background:none;border:none;color:#d9c7ea}.on{background:#573573;color:white}small{font:700 11px system-ui;letter-spacing:2.5px;color:#ffdb9b}h1{font:italic bold clamp(38px,8vw,60px)/1 Georgia;margin:9px 0;letter-spacing:-2px}h2{font: bold 27px Georgia}p{color:#dfcfea;margin:10px auto 18px;line-height:1.5}.hero{padding-top:27px}.fan{height:clamp(235px,69vw,342px);position:relative;margin:0 auto;width:100%;display:grid;place-items:center;background:radial-gradient(ellipse,#ff9ed764,transparent 68%)}img{width:100%;display:block;border-radius:5%;aspect-ratio:612/860}.fan > img{position:absolute;width:clamp(112px,36vw,177px);box-shadow:0 10px 26px #17062caa,0 0 0 2px #ffe4b8;transform:translate(-58%,6%) rotate(-15deg)}.fan > img+img{transform:translate(58%,6%) rotate(15deg)}.fan > img:last-child{transform:scale(1.12);box-shadow:0 12px 28px #200c42,0 0 0 2px #fff2cc,0 0 26px #ffafc9}.cta{background:linear-gradient(110deg,#ffb6db,#ffdeaa);color:#391138;padding:15px 28px;border:none;font-size:17px;box-shadow:0 4px 0 #be648b;width:min(100%,350px)}.panel{background:#ffffff0e;border:1px solid #ffffff20;border-radius:20px;padding:16px;margin-top:22px;text-align:left}progress{accent-color:#ff9bd8;width:100%;margin:9px 0;height:10px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;margin:16px auto}.grid button{padding:0;border:none;background:none;font-size:12px}.grid img,.back{margin-bottom:6px}.back{display:grid;place-items:center;aspect-ratio:612/860;background:repeating-linear-gradient(45deg,#ffffff08 0 1px,transparent 1px 10px),linear-gradient(135deg,#733b91,#39225f);border:2px solid #cf98cc;border-radius:6%;box-shadow:inset 0 0 0 5px #42255e;color:#ffdaac;font:italic bold 30px Georgia}.board{grid-template-columns:repeat(4,1fr);max-width:420px}.done{opacity:.3}.foil{position:relative;overflow:hidden;border-radius:5%;animation:flip .42s ease-out}.foil:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#98faff55,#fff9,#ffb1e477,transparent 70%);animation:shine 3s infinite;pointer-events:none}@keyframes shine{from{transform:translateX(-150%)}65%,to{transform:translateX(150%)}}@keyframes flip{from{transform:rotateY(90deg)}}dialog{background:#291842;color:white;border:1px solid #ffc7ec55;border-radius:23px;width:min(92%,390px);padding:20px}dialog::backdrop{background:#0c041bd9}dialog .foil{width:min(100%,42vh);margin:16px auto}select,input{min-width:0;background:#372250}input{width:50%}footer{font-size:12px;color:#c3b2d6;margin-top:24px}@media(min-width:600px){.grid:not(.board){grid-template-columns:repeat(5,1fr)}}@media(prefers-reduced-motion:reduce){*,:after{animation:none!important}}
+.card-flip-back{aspect-ratio:5/7;width:min(52vw,270px);margin:0 auto;display:grid;place-items:center;border:2px solid #e4bbfb;border-radius:12px;background:radial-gradient(circle at 50% 45%,#864cc6,#24133f 70%);box-shadow:inset 0 0 0 8px #391956,inset 0 0 0 10px #b37bd1;color:#fff3ff;letter-spacing:.2em;text-align:center}.card-flip-back strong{display:block;font-size:38px;line-height:1.5}.card-actions{margin:.65em 0}
+.photo{position:relative;display:block;overflow:hidden;width:100%;border-radius:5%}
+.photo img{position:absolute;max-width:none;border-radius:0;aspect-ratio:auto}
+.fan .photo{width:clamp(112px,36vw,177px);position:absolute;box-shadow:0 10px 26px #17062caa,0 0 0 2px #ffe4b8;transform:translate(-58%,6%) rotate(-15deg)}
+.fan .photo+.photo{transform:translate(58%,6%) rotate(15deg)}
+.fan .photo:last-child{transform:scale(1.12);box-shadow:0 12px 28px #200c42,0 0 0 2px #fff2cc,0 0 26px #ffafc9}
+.grid .photo{margin-bottom:6px}
+.board button{align-self:center}
+.board .photo,.board img:not(.photo img){margin:0}
+.board .back{margin-bottom:0}
+.board button{aspect-ratio:612/860;display:grid;align-items:center}
+.board .photo{max-height:100%}
+.grid .wide{object-fit:contain;background:#25183e}
+.foil .wide{aspect-ratio:auto}
+dialog:has(.landscape){width:min(94%,690px)}
+dialog .landscape{width:min(100%,85vh)}
+#edition,#collection{font-size:14px;padding:9px 15px;border-radius:24px;background:#2b193f}
+#collection{margin-bottom:14px}
+#f{max-width:47%}
+.grid>*{min-width:0;overflow-wrap:anywhere}
+.grid:not(.board)>div{font-size:12px}
+.empty{grid-column:1/-1}
+.caption{font-size:14px;color:#dfcfea}
+.card-actions{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.full{color:#ffdb9b;font-size:14px;padding:8px 0}
+#pop small{letter-spacing:1px}
+</style>
+<main><header>✦ Starbinder <span id=balance></span></header><nav><button onclick="home()">Packs</button><button onclick="binder()">Binder</button><button onclick="match()">Match</button></nav><section id=view></section><footer id=note>Unofficial Winx Club fan game · <a href="https://www.kayouofficial.com/en-US/series/series-8z5hped6" style="color:inherit">Kayou</a> &amp; Upper Deck · Saved in this browser</footer></main>
+<dialog id=pop></dialog><script src="cards.js?v=collection261"></script><script>
+const $=id=>document.getElementById(id),v=$('view'),d=$('pop'),pick=a=>a[Math.floor(Math.random()*a.length)]
+const lookup=new Map(cards.map(c=>[c.id,c])),get=id=>lookup.get(id)
+const sets={
+ all:{name:'All sets',fan:['BP-001','UGR-003','BP-002'],brand:'KAYOU  ✦  UPPER DECK'},
+ magic:{name:'Magic Edition',fan:['BP-001','BP-003','BP-002'],brand:'KAYOU  ✦  SERIES 01'},
+ daily:{name:'Daily Edition',fan:['UGR-002','UGR-005','UGR-001'],brand:'KAYOU  ✦  SERIES 01'},
+ wnx:{name:'Circle of Power',fan:['WNX-W8','WNX-W31','WNX-W1'],brand:'UPPER DECK  ✦  2005'},
+ fom:{name:'Friends of Magix',fan:['FOM-W25','FOM-W1','FOM-W7'],brand:'UPPER DECK  ✦  2005'}
+}
+function inSet(c,k){return k==='all'||c.sets.includes(k)}
+function selection(k){return cards.filter(c=>inSet(c,k))}
+function options(current){return Object.entries(sets).map(([k,t])=>'<option value="'+k+'" '+(k===current?'selected':'')+'>'+t.name+' · '+selection(k).length+'</option>').join('')}
+function nameOf(c){return c.sets.map(k=>sets[k].name).join(' / ')}
+function numberOf(c){return c.id.replace(/^D-/,'')}
+function labelOf(c){return c.id.startsWith('D-')?'Daily '+numberOf(c):c.id}
+// Keep photos intact. Only the on-screen frame trims the surrounding tabletop.
+function photo(src,alt,[x,y,w,h],width=768,height=1024){
+ const style='height:'+100*height/h+'%;width:'+100*width/w+'%;left:'+-100*x/w+'%;top:'+-100*y/h+'%'
+ return '<span class="photo" style="aspect-ratio:'+(width===100?'5/7':w+'/'+h)+'"><img loading="lazy" decoding="async" alt="'+alt+'" style="'+style+'" src="'+src+'"></span>'
+}
+function art(c,large=false,nl=false){
+ const title=c.name+' '+labelOf(c)
+ if(c.box)return photo(nl?c.alt:c.art,title,nl?c.altBox:c.box)
+ const src=large?c.art:(c.thumb||c.art)
+ return '<img class="'+(c.wide?'wide':'portrait')+'" alt="'+title+'" decoding="async" loading="lazy" referrerpolicy="no-referrer" data-card="'+c.id+'" onerror="recoverArt(this)" src="'+src+'">'
+}
 function recoverArt(im){
- const c=get(im.dataset.card);
- const phase=im.dataset.fail||'';
- if(!phase){im.dataset.fail='png';im.src=c.art.replace(/\.webp$/,'.png');return}
- if(phase==='png'&&c.local){im.dataset.fail='local';im.src='cards/'+c.id+'.webp';return}
- im.onerror=null;im.removeAttribute('src');
+ const c=get(im.dataset.card)
+ const paths=[c.art,c.thumb,c.remote,c.remote?.replace(/\.webp$/,'.png')].filter(Boolean)
+ const tried=im.dataset.tried?.split('|')||[]
+ tried.push(im.getAttribute('src')); im.dataset.tried=tried.join('|')
+ const next=paths.find(p=>!tried.includes(p))
+ if(next){im.src=next;return}
+ im.onerror=null;im.removeAttribute('src')
+}
+// Normalized photo bounds for each photographed back.
+const backs={dar:[20.5,7.5,52,73],dfr:[12,20,72,76],mar:[17,5,64,88],bp:[11,6,78,79],
+ mfr:[12,14,70,75],hr:[10,5,80,86],parallel:[26,18,44,55],qr:[21,17,56,56],
+ zr:[18,9,64,66],ssr:[18,1,65,92],tr:[20,19,58,62],ur:[20,17,59,61]}
+function reverse(c){
+ if(c.back==='upper')return photo('cards/upper/back.jpg','Upper Deck card back',[60,103,564,819])
+ if(c.back)return photo('cards/backs/'+c.back+'.jpg','Kayou '+c.r+' back',backs[c.back],100,100)
+ return '<div class=card-flip-back role=img aria-label="Original Starbinder game back"><span><strong>✦</strong>STARBINDER</span></div>'
 }
 let s={stars:15,owned:{},fav:[],packs:0},round=0
 try{Object.assign(s,JSON.parse(localStorage.starbinder||'{}'))}catch{}
+if(!Object.hasOwn(sets,s.edition))s.edition='all'
 function save(){$('balance').textContent='✦ '+s.stars+' stars';try{localStorage.starbinder=JSON.stringify(s)}catch{$('note').textContent='Saving unavailable in this browser'}}
 function page(n){round++;document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===n));save();scrollTo(0,0)}
-const day=()=>new Date().toDateString(),count=()=>Object.keys(s.owned).length
-function home(){page(0);v.innerHTML=`<div class=hero><small>WINX CLUB  ✦  SERIES 01</small><h1>Magic Edition</h1><div class=fan>${['BP-001','BP-003','BP-002'].map(id=>art(get(id))).join('')}</div><button class=cta onclick="${s.stars>=5?'pack()':'match()'}">${s.stars>=5?'Open pack　·　5 ✦':'Play Match to earn stars'}</button><p>5 cards per pack · At least one new card until you finish</p></div>
-<div class=panel><div class=row><b>${count()===cards.length?'Collection complete!':'My collection'}</b><b>${count()} / ${cards.length}</b></div><progress value=${count()} max=${cards.length}></progress><div class=row><span>${s.packs} packs opened</span><button onclick="binder()">View binder →</button></div></div>
-<div class=panel><div class=row><b>Daily gift</b>${s.day===day()?'Claimed today ✓':'<button onclick="claim()">Collect 5 ✦</button>'}</div><p>Match pairs to earn packs. Each duplicate automatically turns into 1 star.</p></div>`}
+const day=()=>new Date().toDateString(),count=()=>cards.filter(c=>s.owned[c.id]).length
+function home(){
+ page(0)
+ const set=sets[s.edition],pool=selection(s.edition),have=pool.filter(c=>s.owned[c.id]).length
+ v.innerHTML=`<div class=hero><small>${set.brand}</small>
+ <h1>${s.edition==='all'?'Winx Club':set.name}</h1>
+ <select id=edition aria-label="Pack set" onchange="s.edition=this.value;home()">${options(s.edition)}</select>
+ <div class=fan>${set.fan.map(id=>art(get(id))).join('')}</div>
+ <button class=cta onclick="${s.stars>=5?'pack()':'match()'}">${s.stars>=5?'Open pack　·　5 ✦':'Play Match to earn stars'}</button>
+ <p>5 cards per pack · ${have===pool.length?'Set complete!':'At least one new card until you finish this set'}</p></div>
+ <div class=panel><div class=row><b>${count()===cards.length?'Collection complete!':'My collection'}</b><b>${count()} / ${cards.length}</b></div>
+ <progress value=${count()} max=${cards.length}></progress>
+ ${s.edition==='all'?'':'<div class=row><b>'+set.name+'</b><b>'+have+' / '+pool.length+'</b></div><progress value='+have+' max='+pool.length+'></progress>'}
+ <div class=row><span>${s.packs} packs opened</span><button onclick="binder(s.edition)">View binder →</button></div></div>
+ <div class=panel><div class=row><b>Daily gift</b>${s.day===day()?'Claimed today ✓':'<button onclick="claim()">Collect 5 ✦</button>'}</div><p>Match pairs to earn packs. Each duplicate automatically turns into 1 star.</p></div>`
+}
 function claim(){if(s.day!==day()){s.day=day();s.stars+=5;home()}}
 let pulls=[],idx=0
 function drawPack(){if(s.stars<5)return;s.stars-=5;s.packs++;pulls=[];idx=0
-let pool=cards.slice(),weights={SE:1,DSR:7,BP:1,CR:2,ZR:3,AR:4,UR:5,TR:6,HR:7,SSR:8,FR:9,SR:10,QR:11,R:12}
+let pool=selection(s.edition),weights={UGR:2,Winx:7,Magix:7,Power:7,Promo:7,SE:1,DSR:7,BP:1,CR:2,ZR:3,AR:4,UR:5,TR:6,HR:7,SSR:8,FR:9,SR:10,QR:11,R:12}
 for(let i=0;i<5;i++){let a=pool.filter(c=>!s.owned[c.id]),c=pick((!i&&a.length?a:pool).flatMap(c=>Array(weights[c.r]??1).fill(c)));pool=pool.filter(x=>x!==c);let fresh=!s.owned[c.id];if(!fresh)s.stars++;s.owned[c.id]=1;pulls.push({c,fresh})}
 home();reveal()}
-function reveal(){let {c,fresh}=pulls[idx];d.innerHTML=`<small>CARD ${idx+1} / 5　·　${fresh?'NEW ✦':'DUPLICATE +1 ✦'}</small><div class=foil onclick="nextCard()">${art(c)}</div><p>${c.name}　·　${c.id}</p><button class=cta onclick="nextCard()">${idx===4?'See pack':'Next card →'}</button>`;if(!d.open)d.showModal()}
+function reveal(){let {c,fresh}=pulls[idx];d.innerHTML=`<small>CARD ${idx+1} / 5　·　${fresh?'NEW ✦':'DUPLICATE +1 ✦'}</small><div class="foil ${c.wide?'landscape':''}" onclick="nextCard()">${art(c,true)}</div><p>${c.name}　·　${labelOf(c)}</p><button class=cta onclick="nextCard()">${idx===4?'See pack':'Next card →'}</button>`;if(!d.open)d.showModal()}
 function nextCard(){if(++idx<5)return reveal();d.close();v.innerHTML='<h2>'+ (count()===cards.length?'Collection complete!':pulls.filter(x=>x.fresh).length+' new cards')+'</h2><div class=grid>'+pulls.map(({c,fresh})=>tile(c,fresh?'New':' +1 ✦')).join('')+'</div><button class=cta onclick="home()">Back to packs</button>'}
 function tile(c,label){return '<button onclick="detail(\''+c.id+'\')">'+art(c)+label+'</button>'}
-function detail(id,showBack=false){let c=get(id);d.innerHTML=`<small>${c.name} · ${id}</small><div class=foil>${showBack?'<div class=card-flip-back role=img aria-label="Original Starbinder game back"><span><strong>✦</strong>STARBINDER</span></div>':art(c)}</div><div class=card-actions><button onclick="detail('${id}',${!showBack})">${showBack?'Show front':'Show game back'}</button></div><button onclick="favorite('${id}')">${s.fav.includes(id)?'♥ Favorited':'♡ Favorite'}</button> <button onclick="pop.close()">Close</button>`;if(!d.open)d.showModal()}
-function favorite(id){s.fav=s.fav.includes(id)?s.fav.filter(x=>x!==id):s.fav.concat(id);save();detail(id);if($('list'))filterCards()}
-function binder(){page(1);v.innerHTML='<h2>My binder · '+count()+'/'+cards.length+'</h2><div class=row><input id=q aria-label="Search cards" placeholder="Name or number" oninput="filterCards()"><select aria-label="Filter" id=f onchange="filterCards()">'+['All','Owned','Missing','Favorites',...new Set(cards.map(c=>c.r))].map(x=>'<option>'+x+'</option>').join('')+'</select></div><div id=list class=grid></div>';filterCards()}
-function filterCards(){let f=$('f').value;$('list').innerHTML=cards.filter(c=>(c.name+' '+c.id).toLowerCase().includes($('q').value.toLowerCase())&&(f==='All'||c.r===f||f==='Owned'&&s.owned[c.id]||f==='Missing'&&!s.owned[c.id]||f==='Favorites'&&s.fav.includes(c.id))).map(c=>s.owned[c.id]?tile(c,c.id):'<div><div class=back>✧</div>'+c.id+'</div>').join('')||'No cards found'}
+function detail(id,showBack=false,nl=false){
+ const c=get(id)
+ const backLabel=c.back==='upper'?'Shared Upper Deck back':c.back?(['bp','tr'].includes(c.back)?'Photographed card back':'Example back for this tier'):'Starbinder game back'
+ const source=showBack?(c.back==='upper'?'cards/upper/back.jpg':c.back?'cards/backs/'+c.back+'.jpg':null):(nl?c.alt:c.art)
+ const caption=showBack?backLabel:nameOf(c)+(c.id==='CLOUD'?' · Starter tin':'')+(c.box&&c.id!=='WNX-P4'&&(!c.alt||nl)?' · Dutch':'')
+ d.innerHTML=`<small>${c.name} · ${numberOf(c)}</small>
+ <div class="foil ${!showBack&&c.wide?'landscape':''}">${showBack?reverse(c):art(c,true,nl)}</div>
+ <div class=caption>${caption}</div>
+ <div class=card-actions>
+ <button onclick="detail('${id}',${!showBack},${nl})">${showBack?'Show front':c.back?'Show back':'Show game back'}</button>
+ ${c.alt&&!showBack?'<button id=language>'+(nl?'English':'Dutch')+'</button>':''}
+ ${source?'<a class=full href="'+source+'" target="_blank" rel="noopener">Full size ↗</a>':''}
+ </div>
+ <button id=starCard>${s.fav.includes(id)?'♥ Favorited':'♡ Favorite'}</button> <button onclick="d.close()">Close</button>`
+ if($('language'))$('language').onclick=()=>detail(id,false,!nl)
+ $('starCard').onclick=()=>{
+  s.fav=s.fav.includes(id)?s.fav.filter(x=>x!==id):s.fav.concat(id)
+  save();detail(id,showBack,nl);if($('list'))filterCards()
+ }
+ if(!d.open)d.showModal()
+}
+function binder(k='all'){
+ page(1)
+ v.innerHTML=`<h2 id=total></h2>
+ <select id=collection aria-label="Binder set" onchange="filterCards()">${options(k)}</select>
+ <div class=row><input id=q aria-label="Search cards" placeholder="Name or number" oninput="filterCards()">
+ <select aria-label="Filter" id=f onchange="filterCards()">${['All','Owned','Missing','Favorites',...new Set(cards.map(c=>c.r))].map(x=>'<option>'+x+'</option>').join('')}</select></div><div id=list class=grid></div>`
+ filterCards()
+}
+function filterCards(){
+ const k=$('collection').value,pool=selection(k),f=$('f').value,q=$('q').value.trim().toLowerCase().replace(/^wfd01-/,'')
+ $('total').textContent='My binder · '+pool.filter(c=>s.owned[c.id]).length+'/'+pool.length
+ $('list').innerHTML=pool.filter(c=>
+  (c.name+' '+c.id+' '+nameOf(c)).toLowerCase().includes(q)&&
+  (f==='All'||c.r===f||f==='Owned'&&s.owned[c.id]||f==='Missing'&&!s.owned[c.id]||f==='Favorites'&&s.fav.includes(c.id))
+ ).map(c=>s.owned[c.id]?tile(c,labelOf(c)):'<div><div class=back>✧</div>'+labelOf(c)+'</div>').join('')||'<p class=empty>No cards found</p>'
+}
 function shuffle(a){for(let i=a.length-1;i;i--){let j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 function match(){page(2);let r=round,a=shuffle(cards.slice()).slice(0,6),deck=shuffle(a.concat(a)),first=null,lock=false,pairs=0,moves=0
 v.innerHTML='<h2>Fairy Match</h2><p id=status>Find 6 pairs to earn 5 stars.</p><div class="grid board">'+deck.map((_,i)=>'<button aria-label="Card '+(i+1)+'"><div class=back>✦</div></button>').join('')+'</div>'
@@ -49,9 +157,9 @@ home()
 #pouch:active{transform:none}
 #pouch i,#pouch b,#pouch em{position:absolute;display:grid;place-items:center;inset:0}
 #pouch i{inset:10% 6% 5%;border:3px solid #ffe4ae;border-radius:12px;background:repeating-radial-gradient(circle,#46206e 0 8px,#562d83 9px 10px);font:italic bold 26px Georgia;box-shadow:0 -3px white,0 -6px #ceb4e9}
-#pouch b{background:linear-gradient(90deg,#27133590,#fff6 3%,transparent 8% 89%,#fff5 96%,#2e1234aa),linear-gradient(#7b358b 0%,#9f427a 15%,transparent 25% 62%,#310f49 84%),url(cards/BP-002.webp) center min(11vw,39px,6.3dvh) / 100% auto no-repeat,#502455;clip-path:polygon(0 15%,12% 14%,24% 15%,35% 14%,51% 15%,69% 14%,86% 15%,100% 14%,100% 100%,0 100%);overflow:hidden}
+#pouch b{background:linear-gradient(90deg,#27133590,#fff6 3%,transparent 8% 89%,#fff5 96%,#2e1234aa),linear-gradient(#7b358b 0%,#9f427a 15%,transparent 25% 62%,#310f49 84%),var(--cover) center min(11vw,39px,6.3dvh) / 100% auto no-repeat,#502455;clip-path:polygon(0 15%,12% 14%,24% 15%,35% 14%,51% 15%,69% 14%,86% 15%,100% 14%,100% 100%,0 100%);overflow:hidden}
 #pouch b:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#81faff33,#fff7,#ffafdc44,transparent 65%);animation:shine 2.6s infinite}
-#pouch strong{position:absolute;background:none;bottom:10%;font:italic bold 2em Georgia;text-shadow:0 2px 4px #25052a}
+#pouch strong{position:absolute;background:none;bottom:10%;font:italic bold 1.55em Georgia;text-shadow:0 2px 4px #25052a}
 #pouch small{position:absolute;bottom:6%;font-size:9px;letter-spacing:1.5px}
 #pouch em{bottom:85%;background:linear-gradient(120deg,#a85e99,#ffdaab,#ff99ce,#fff3ca,#a260a8);color:#441239;letter-spacing:2px;font:bold 11px system-ui;padding-top:6%;clip-path:inset(0 0 0 var(--cut));pointer-events:none}
 #pouch b:before,#pouch em:before{content:"";position:absolute;inset:auto 0 0;height:5%;background:repeating-linear-gradient(90deg,#39144888 0 1px,#fff7 2px 3px,transparent 4px 5px),#b378ad}
@@ -99,6 +207,8 @@ soundButton.onclick=()=>{s.muted=!s.muted;save();labelAudio();audioReady();rustl
 function pack(){
  if(s.stars<5||busy||wrap.open)return
  audioReady();labelAudio();drag=null;pouch.className='';pouch.style.removeProperty('--cut')
+ pouch.querySelector('strong').textContent=sets[s.edition].name
+ pouch.style.setProperty('--cover','url("'+get(sets[s.edition].fan[2]).art+'")')
  wrap.showModal();pouch.focus();rustle(.2,3600,.24)
 }
 $('cancelPack').onclick=()=>{if(!busy)wrap.close()}
@@ -134,4 +244,3 @@ pouch.onpointerup=e=>{if(drag?.id===e.pointerId)tear(false)}
 pouch.onclick=()=>tear(false)
 </script>
 </html>
-
