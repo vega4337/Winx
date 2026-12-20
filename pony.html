@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en" data-game="pony">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#23113e">
+<title>My Little Pony • Starbinder</title>
+<link rel="stylesheet" href="starbinder.css?v=2">
+</head>
+<body class="pony">
+<main><header><a href="./" aria-label="Switch collections">‹ Switch</a><div class="brand">My Little Pony</div><span id=balance></span></header><nav><button onclick="home()">Packs</button><button onclick="binder()">Binder</button><button onclick="match()">Match</button></nav><section id=view></section><footer id=note>Unofficial My Little Pony fan game · Saved in this browser</footer></main>
+<dialog id=pop></dialog>
+<dialog id="wrap" aria-label="Unwrap a booster pack">
+<div class=row><button id=cancelPack>Back</button><button id=audioToggle></button></div>
+<button id=pouch aria-label="Tear open for five stars" aria-describedby="openHint"><canvas id=packet width=800 height=1080></canvas></button>
+<p id=openHint aria-live=polite>Swipe right along the seal or tap to open</p>
+<button id=skipPack>Skip animation · 5 ✦</button>
+</dialog>
+
+<dialog id="zoom" aria-label="Full size card"></dialog>
+<script src="pony/catalog.js?v=1"></script>
+<script src="pony/media.js?v=1"></script>
+<script src="starbinder.js?v=2"></script>
+</body>
+</html>

@@ -1,0 +1,76 @@
+
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 34%,#73377688,transparent 55%),radial-gradient(#ffddee65 1px,transparent 1.4px) 0 0/49px 67px,linear-gradient(155deg,#361958,#140f2f 80%) fixed;color:#fff6ff;font:15px system-ui;text-align:center;min-height:100vh}main{max-width:760px;margin:auto;padding:16px 16px 48px}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:6px}header{font:bold italic 23px Georgia;margin:4px 0 18px}header span{font:700 14px system-ui;color:#ffe39b;background:#190f32;padding:9px 15px;border-radius:30px}button,select,input{color:inherit;background:#ffffff13;border:1px solid #ffffff24;border-radius:16px;font:600 15px system-ui;padding:12px;cursor:pointer;touch-action:manipulation}button:active{transform:scale(.96)}button:hover{border-color:#ffc3e5}nav{background:#150f2e;border-radius:18px;padding:4px}nav button{flex:1;background:none;border:none;color:#d9c7ea}.on{background:#573573;color:white}small{font:700 11px system-ui;letter-spacing:2.5px;color:#ffdb9b}h1{font:italic bold clamp(38px,8vw,60px)/1 Georgia;margin:9px 0;letter-spacing:-2px}h2{font: bold 27px Georgia}p{color:#dfcfea;margin:10px auto 18px;line-height:1.5}.hero{padding-top:27px}.fan{height:clamp(235px,69vw,342px);position:relative;margin:0 auto;width:100%;display:grid;place-items:center;background:radial-gradient(ellipse,#ff9ed764,transparent 68%)}img{width:100%;display:block;border-radius:5%;aspect-ratio:612/860}.fan > :is(img,pony-card){position:absolute;width:clamp(112px,36vw,177px);box-shadow:0 10px 26px #17062caa,0 0 0 2px #ffe4b8;transform:translate(-58%,6%) rotate(-15deg)}.fan > :is(img,pony-card)+:is(img,pony-card){transform:translate(58%,6%) rotate(15deg)}.fan > :is(img,pony-card):last-child{transform:scale(1.12);box-shadow:0 12px 28px #200c42,0 0 0 2px #fff2cc,0 0 26px #ffafc9}.cta{background:linear-gradient(110deg,#ffb6db,#ffdeaa);color:#391138;padding:15px 28px;border:none;font-size:17px;box-shadow:0 4px 0 #be648b;width:min(100%,350px)}.panel{background:#ffffff0e;border:1px solid #ffffff20;border-radius:20px;padding:16px;margin-top:22px;text-align:left}progress{accent-color:#ff9bd8;width:100%;margin:9px 0;height:10px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px 8px;margin:16px auto}.grid button{padding:0;border:none;background:none;font-size:12px}.grid img,.back{margin-bottom:6px}.back{display:grid;place-items:center;aspect-ratio:612/860;background:repeating-linear-gradient(45deg,#ffffff08 0 1px,transparent 1px 10px),linear-gradient(135deg,#733b91,#39225f);border:2px solid #cf98cc;border-radius:6%;box-shadow:inset 0 0 0 5px #42255e;color:#ffdaac;font:italic bold 30px Georgia}.board{grid-template-columns:repeat(4,1fr);max-width:420px}.done{opacity:.3}.foil{position:relative;overflow:hidden;border-radius:5%;animation:flip .42s ease-out}.foil:after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,#98faff55,#fff9,#ffb1e477,transparent 70%);animation:shine 3s infinite;pointer-events:none}@keyframes shine{from{transform:translateX(-150%)}65%,to{transform:translateX(150%)}}@keyframes flip{from{transform:rotateY(90deg)}}dialog{background:#291842;color:white;border:1px solid #ffc7ec55;border-radius:23px;width:min(92%,390px);padding:20px}dialog::backdrop{background:#0c041bd9}dialog .foil{width:min(100%,42vh);margin:16px auto}select,input{min-width:0;background:#372250}input{width:50%}footer{font-size:12px;color:#c3b2d6;margin-top:24px}@media(min-width:600px){.grid:not(.board){grid-template-columns:repeat(5,1fr)}}@media(prefers-reduced-motion:reduce){*,:after{animation:none!important}}
+.card-flip-back{aspect-ratio:5/7;width:min(52vw,270px);margin:0 auto;display:grid;place-items:center;border:2px solid #e4bbfb;border-radius:12px;background:radial-gradient(circle at 50% 45%,#864cc6,#24133f 70%);box-shadow:inset 0 0 0 8px #391956,inset 0 0 0 10px #b37bd1;color:#fff3ff;letter-spacing:.2em;text-align:center}.card-flip-back strong{display:block;font-size:38px;line-height:1.5}.card-actions{margin:.65em 0}
+.photo{position:relative;display:block;overflow:hidden;width:100%;border-radius:5%}
+.photo img{position:absolute;max-width:none;border-radius:0;aspect-ratio:auto}
+.fan .photo{width:clamp(112px,36vw,177px);position:absolute;box-shadow:0 10px 26px #17062caa,0 0 0 2px #ffe4b8;transform:translate(-58%,6%) rotate(-15deg)}
+.fan .photo+.photo{transform:translate(58%,6%) rotate(15deg)}
+.fan .photo:last-child{transform:scale(1.12);box-shadow:0 12px 28px #200c42,0 0 0 2px #fff2cc,0 0 26px #ffafc9}
+.grid .photo{margin-bottom:6px}
+.board button{align-self:center}
+.board .photo,.board img:not(.photo img){margin:0}
+.board .back{margin-bottom:0}
+.board button{aspect-ratio:612/860;display:grid;align-items:center}
+.board .photo{max-height:100%}
+.grid .wide{object-fit:contain;background:#25183e}
+.foil .wide{aspect-ratio:auto}
+dialog:has(.landscape){width:min(94%,690px)}
+dialog .landscape{width:min(100%,85vh)}
+#edition,#collection{font-size:14px;padding:9px 15px;border-radius:24px;background:#2b193f}
+#collection{margin-bottom:14px}
+#f{max-width:47%}
+.grid>*{min-width:0;overflow-wrap:anywhere}
+.grid:not(.board)>div{font-size:12px}
+.empty{grid-column:1/-1}
+.caption{font-size:14px;color:#dfcfea}
+.card-actions{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.full{color:#ffdb9b;font-size:14px;padding:8px 0}
+#pop small{letter-spacing:1px}
+
+
+#wrap{width:min(96vw,464px);max-height:96dvh;padding:12px 14px 16px;background:radial-gradient(ellipse at center,#623071,#29163e 68%,#1c1034);overflow-x:hidden}
+#wrap button{font-size:14px;padding:10px 14px}
+#pouch{display:block;width:min(100%,calc((96dvh - 172px)*.74));min-width:min(100%,140px);margin:auto;border:none;padding:0!important;background:none;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#pouch:active{transform:none}
+#pouch canvas{display:block;width:100%;height:auto;pointer-events:none}
+#wrap p{font-size:15px;margin:0 0 12px;color:#ffebcf}
+#wrap button:disabled{opacity:.45}
+#wrap button:focus-visible{outline:2px solid #ffd99f;outline-offset:2px}
+header a{color:#f7eaf9;text-decoration:none;font:600 13px system-ui;display:inline-flex;align-items:center;gap:6px;padding:10px 12px;border-radius:22px;background:#ffffff12;border:1px solid #ffffff26}
+header .brand{font:italic bold clamp(18px,4vw,23px) Georgia}
+header{flex-wrap:wrap}header span{font-size:13px;padding:9px 11px}
+#edition,#collection{max-width:100%;text-overflow:ellipsis}
+.paging{display:flex;align-items:center;justify-content:space-between;font-size:13px;gap:8px}
+.paging button:disabled{opacity:.38}
+.paging select{padding:9px}
+.paging:empty{display:none}
+#list{align-items:start}
+@media(max-width:365px){header .brand{display:none}}
+body.pony{background:radial-gradient(ellipse at 50% 30%,#5a57968f,transparent 54%),radial-gradient(#ffddee65 1px,transparent 1.4px) 0 0/49px 67px,linear-gradient(160deg,#302564,#140e2d 80%) fixed}
+.pony .cta{background:linear-gradient(108deg,#afeafa,#e6cbff 56%,#ffbedb);box-shadow:0 4px #9d6aca}
+.pony .on{background:#554491}
+.pony .hero h1{font-size:clamp(34px,7vw,54px);text-wrap:balance}
+.pony .hero small{letter-spacing:1.7px}
+.pony #edition,.pony #collection{background:#28224e;max-width:96%;font-weight:600}
+.pony small{color:#ffdead}
+.pony .grid button,.pony .grid:not(.board)>div{font-size:11px}
+.pony .foil>pony-card, #zoom pony-card{aspect-ratio:auto;min-height:120px}
+.pony .foil>pony-card canvas,#zoom canvas{width:100%;height:auto}
+.pony .grid pony-card {margin-bottom:6px}
+.pony .board pony-card {margin-bottom:0}
+.pony .card-flip-back{margin-block:4px}
+pony-card{width:100%;display:grid;place-items:center;aspect-ratio:5/7;overflow:hidden;border-radius:5%;background:#241742;color:#fff4de;font-size:13px}
+pony-card:empty:before{content:'✦';color:#ffdbac;font-size:large}
+pony-card canvas{width:100%;height:100%;display:block;object-fit:contain;min-width:0;min-height:0}
+#zoom{width:min(98vw,760px);padding:6px;max-height:98dvh}#zoom button{margin:6px auto 10px}
+.pony .board button{aspect-ratio:5/7}
+
+.pony .fan{background:radial-gradient(ellipse,#958dff64,transparent 68%)}
+.pony .grid .back{font-size:26px}
+.pony .hero h1,.pony h2{overflow-wrap:anywhere}
+.pony .foil>pony-card,#zoom pony-card{display:block}
+.pony .foil>pony-card:empty,#zoom pony-card:empty{display:grid;aspect-ratio:5/7}
+.pony .landscape>pony-card:empty{aspect-ratio:7/5}
+.pony .card-actions .full{padding:12px}
+.paging:not(:empty){margin:18px auto}
+#total{scroll-margin-top:18px}
